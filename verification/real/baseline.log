@@ -1,0 +1,3 @@
+baseline: 802 train / 198 validation / 500 held-out test; cpu
+epoch 1: train loss=0.4532, val loss=0.4254, val score=0.8899
+Checkpoint: runs/real/baseline/best.pt

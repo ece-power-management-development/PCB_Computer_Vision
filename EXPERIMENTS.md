@@ -213,3 +213,8 @@ The saved U-Net pixel-count totals differ from the expected per-class total by -
 - [DeepPCB dataset](https://github.com/tangsanli5201/DeepPCB)
 - [PyTorch](https://pytorch.org/) and [segmentation-models-pytorch](https://github.com/qubvel-org/segmentation_models.pytorch)
 - Source project: Fardin Hossain Tanmoy et al., *PCB Defect Detection using Deep Learning* (2025), [pcb-defect-detection](https://github.com/fardinhossain007/pcb-defect-detection).
+
+
+## Dataset-integrated release (December 2026)
+
+The original archived experiments above remain unchanged. The supplied DeepPCB archive is now available and included. A fresh one-epoch pilot with 802/198/500 train/validation/test images, random initialization, 64-pixel inputs and batch 16 completed for all three architectures. See README.md, runs/real/dataset_audit.json, each model's test_metrics.json and verification/real logs. The pilot is not comparable to historical transfer-learning convergence; regularized sample F1 89.48% is below the always-positive reference 89.76%, and U-Net macro Dice is 1.39%. Full-size training remains to be performed.

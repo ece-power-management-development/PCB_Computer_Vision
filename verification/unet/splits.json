@@ -1,0 +1,25 @@
+{
+  "train": [
+    "group000/images/000000.jpg group000/annotations/000000.txt",
+    "group000/images/000001.jpg group000/annotations/000001.txt",
+    "group000/images/000002.jpg group000/annotations/000002.txt",
+    "group000/images/000003.jpg group000/annotations/000003.txt",
+    "group002/images/002000.jpg group002/annotations/002000.txt",
+    "group002/images/002001.jpg group002/annotations/002001.txt",
+    "group002/images/002002.jpg group002/annotations/002002.txt",
+    "group002/images/002003.jpg group002/annotations/002003.txt"
+  ],
+  "validation": [
+    "group001/images/001000.jpg group001/annotations/001000.txt",
+    "group001/images/001001.jpg group001/annotations/001001.txt",
+    "group001/images/001002.jpg group001/annotations/001002.txt",
+    "group001/images/001003.jpg group001/annotations/001003.txt"
+  ],
+  "test": [
+    "group003/images/003000.jpg group003/annotations/003000.txt",
+    "group003/images/003001.jpg group003/annotations/003001.txt",
+    "group003/images/003002.jpg group003/annotations/003002.txt",
+    "group003/images/003003.jpg group003/annotations/003003.txt"
+  ],
+  "seed": 42
+}

@@ -1,0 +1,3 @@
+regularized: 802 train / 198 validation / 500 held-out test; cpu
+epoch 1: train loss=0.4647, val loss=0.4714, val score=0.8788
+Checkpoint: runs/real/regularized/best.pt

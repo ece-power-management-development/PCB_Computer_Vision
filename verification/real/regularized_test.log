@@ -1,0 +1,84 @@
+{
+  "images": 500,
+  "loss": 0.527633891582489,
+  "threshold": 0.5,
+  "macro_precision": 0.8292282690854119,
+  "macro_recall": 0.9846014492753623,
+  "macro_f1": 0.8988495663044197,
+  "per_class": {
+    "open": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.9816700610997964,
+      "iou": 0.964,
+      "tp": 482,
+      "fp": 18,
+      "fn": 0,
+      "tn": 0
+    },
+    "short": {
+      "precision": 0.7573696145124716,
+      "recall": 0.907608695652174,
+      "f1": 0.8257107540173053,
+      "iou": 0.7031578947368421,
+      "tp": 334,
+      "fp": 107,
+      "fn": 34,
+      "tn": 25
+    },
+    "mousebite": {
+      "precision": 0.826,
+      "recall": 1.0,
+      "f1": 0.904709748083242,
+      "iou": 0.826,
+      "tp": 413,
+      "fp": 87,
+      "fn": 0,
+      "tn": 0
+    },
+    "spur": {
+      "precision": 0.746,
+      "recall": 1.0,
+      "f1": 0.854524627720504,
+      "iou": 0.746,
+      "tp": 373,
+      "fp": 127,
+      "fn": 0,
+      "tn": 0
+    },
+    "copper": {
+      "precision": 0.806,
+      "recall": 1.0,
+      "f1": 0.8925802879291251,
+      "iou": 0.806,
+      "tp": 403,
+      "fp": 97,
+      "fn": 0,
+      "tn": 0
+    },
+    "pin-hole": {
+      "precision": 0.876,
+      "recall": 1.0,
+      "f1": 0.9339019189765458,
+      "iou": 0.876,
+      "tp": 438,
+      "fp": 62,
+      "fn": 0,
+      "tn": 0
+    }
+  },
+  "sample_precision": 0.8311333333333335,
+  "sample_recall": 0.9865666666666667,
+  "sample_f1": 0.8947617604617605,
+  "exact_match": 0.274,
+  "hamming_loss": 0.17733333333333334,
+  "always_positive": {
+    "sample_precision": 0.8256666666666667,
+    "sample_recall": 1.0,
+    "sample_f1": 0.897595670995671
+  },
+  "model": "regularized",
+  "split": "official test.txt",
+  "best_epoch": 1,
+  "synthetic": false
+}

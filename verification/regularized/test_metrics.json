@@ -1,0 +1,84 @@
+{
+  "images": 4,
+  "loss": 0.7375181913375854,
+  "threshold": 0.5,
+  "macro_precision": 0.13888888888888887,
+  "macro_recall": 0.4166666666666667,
+  "macro_f1": 0.20000000000000004,
+  "per_class": {
+    "open": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "iou": 0.25,
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "tn": 0
+    },
+    "short": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "iou": 0.25,
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 0
+    },
+    "mousebite": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3
+    },
+    "spur": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 0
+    },
+    "copper": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3
+    },
+    "pin-hole": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "iou": 0.25,
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 0
+    }
+  },
+  "sample_precision": 0.1875,
+  "sample_recall": 0.375,
+  "sample_f1": 0.25,
+  "exact_match": 0.0,
+  "hamming_loss": 0.625,
+  "always_positive": {
+    "sample_precision": 0.25,
+    "sample_recall": 0.75,
+    "sample_f1": 0.375
+  },
+  "model": "regularized",
+  "split": "official test.txt",
+  "best_epoch": 1,
+  "synthetic": true
+}

@@ -1,0 +1,10 @@
+PCB INSPECTION REPORT
+Model: baseline
+Status: REVIEW_REQUIRED
+Threshold: 0.5
+Synthetic checkpoint: True
+Findings: 3
+- short: Possible unintended conductive connection; score=0.693
+- spur: Possible excess protruding conductor; score=0.684
+- pin-hole: Possible small hole in conductor; score=0.875
+Qualified inspector must verify findings; do not use this output alone to release boards.

@@ -119,6 +119,7 @@ DESCRIPTIONS={'open':'Possible broken conductive path','short':'Possible uninten
 def predict(image_path,checkpoint,out,device_name='auto',min_area=4):
     device=device_for(device_name); model,cfg,_=restore(checkpoint,device); out=Path(out); out.mkdir(parents=True,exist_ok=True)
     with Image.open(image_path) as f: image=f.convert('RGB')
+    image.save(out/'input.png')
     p=model(image_tensor(image,cfg['size']).unsqueeze(0).to(device)).sigmoid()[0].cpu().numpy(); threshold=cfg['threshold']; findings=[]
     if cfg['model']=='unet':
         overlay=np.array(image).copy(); draw_boxes=[]; w,h=image.size

@@ -6,6 +6,7 @@ import torch
 from src.pipeline import train,evaluate,predict
 from src.demo import run_demo
 from src.dataset_utils import split_entries
+from src.real_demo import audit_data, gallery, run_real
 
 
 def main():
@@ -15,6 +16,8 @@ def main():
     r=sub.add_parser('predict'); r.add_argument('--image',required=True); r.add_argument('--checkpoint',required=True); r.add_argument('--out',required=True); r.add_argument('--device',default='auto'); r.add_argument('--min-area',type=int,default=4)
     d=sub.add_parser('demo'); d.add_argument('--out',default='runs/demo'); d.add_argument('--device',default='cpu')
     c=sub.add_parser('check-data'); c.add_argument('--data',required=True); c.add_argument('--seed',type=int,default=42); c.add_argument('--val-fraction',type=float,default=.2)
+    g=sub.add_parser('gallery'); g.add_argument('--data',default='DeepPCB'); g.add_argument('--checkpoint',required=True); g.add_argument('--out',required=True); g.add_argument('--device',default='auto'); g.add_argument('--count',type=int,default=4)
+    q=sub.add_parser('real-demo'); q.add_argument('--data',default='DeepPCB'); q.add_argument('--out',default='runs/real_demo'); q.add_argument('--epochs',type=int,default=1); q.add_argument('--size',type=int,default=64); q.add_argument('--batch',type=int,default=16); q.add_argument('--device',default='auto'); q.add_argument('--pretrained',action='store_true')
     a=p.parse_args(); torch.set_num_threads(max(1,a.threads))
     try:
         if a.cmd=='train': train(a.data,a.out,a.model,a.epochs,a.batch,a.size,a.seed,a.val_fraction,a.device,a.workers,a.pretrained,a.patience,a.threshold,a.lr)
@@ -23,6 +26,8 @@ def main():
             if a.min_area<1: raise ValueError('min-area must be >=1')
             predict(a.image,a.checkpoint,a.out,a.device,a.min_area)
         elif a.cmd=='demo': run_demo(a.out,a.device)
+        elif a.cmd=='real-demo': run_real(a.data,a.out,a.epochs,a.size,a.batch,a.device,a.pretrained)
+        elif a.cmd=='gallery': gallery(a.data,a.checkpoint,a.out,a.device,a.count)
         elif a.cmd=='check-data':
             from src.dataset_utils import load_pcb_sample,parse_annotation,boxes_to_mask
             from PIL import Image
