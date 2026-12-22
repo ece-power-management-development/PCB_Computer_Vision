@@ -1,0 +1,76 @@
+{
+  "images": 4,
+  "loss": 1.1797229647636414,
+  "threshold": 0.5,
+  "macro_precision": 0.001915600364662009,
+  "macro_recall": 0.5,
+  "macro_f1": 0.0038157038971410443,
+  "per_class": {
+    "open": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 128,
+      "fn": 120,
+      "tn": 16136
+    },
+    "short": {
+      "precision": 0.0026435045317220545,
+      "recall": 1.0,
+      "f1": 0.005273069679849341,
+      "iou": 0.0026435045317220545,
+      "tp": 42,
+      "fp": 15846,
+      "fn": 0,
+      "tn": 496
+    },
+    "mousebite": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 500,
+      "fn": 42,
+      "tn": 15842
+    },
+    "spur": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "tp": 0,
+      "fp": 16384,
+      "fn": 0,
+      "tn": 0
+    },
+    "copper": {
+      "precision": 0.00390625,
+      "recall": 1.0,
+      "f1": 0.007782101167315175,
+      "iou": 0.00390625,
+      "tp": 64,
+      "fp": 16320,
+      "fn": 0,
+      "tn": 0
+    },
+    "pin-hole": {
+      "precision": 0.00494384765625,
+      "recall": 1.0,
+      "f1": 0.00983905253568175,
+      "iou": 0.00494384765625,
+      "tp": 81,
+      "fp": 16303,
+      "fn": 0,
+      "tn": 0
+    }
+  },
+  "macro_dice": 0.0038157038971410443,
+  "macro_iou": 0.001915600364662009,
+  "model": "unet",
+  "split": "official test.txt",
+  "best_epoch": 1,
+  "synthetic": true
+}

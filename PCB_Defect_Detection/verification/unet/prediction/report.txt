@@ -1,0 +1,19 @@
+PCB INSPECTION REPORT
+Model: unet
+Status: REVIEW_REQUIRED
+Threshold: 0.5
+Synthetic checkpoint: True
+Findings: 12
+- open: Possible broken conductive path; score=0.500; box=[0, 10, 2, 17]
+- open: Possible broken conductive path; score=0.500; box=[0, 22, 2, 29]
+- open: Possible broken conductive path; score=0.500; box=[0, 34, 2, 41]
+- open: Possible broken conductive path; score=0.500; box=[0, 46, 2, 53]
+- open: Possible broken conductive path; score=0.500; box=[0, 58, 2, 65]
+- open: Possible broken conductive path; score=0.500; box=[0, 70, 2, 77]
+- open: Possible broken conductive path; score=0.500; box=[0, 82, 2, 89]
+- short: Possible unintended conductive connection; score=0.502; box=[0, 0, 96, 96]
+- mousebite: Possible missing edge material; score=0.500; box=[0, 0, 93, 96]
+- spur: Possible excess protruding conductor; score=0.520; box=[0, 0, 96, 96]
+- copper: Possible excess copper; score=0.536; box=[0, 0, 96, 96]
+- pin-hole: Possible small hole in conductor; score=0.510; box=[0, 0, 96, 96]
+Qualified inspector must verify findings; do not use this output alone to release boards.

@@ -1,0 +1,33 @@
+{
+  "image": "runs/demo/synthetic_data/PCBData/group003/images/003001_test.jpg",
+  "model": "baseline",
+  "threshold": 0.5,
+  "synthetic_checkpoint": true,
+  "status": "REVIEW_REQUIRED",
+  "class_scores": {
+    "open": 0.3455837070941925,
+    "short": 0.6925966739654541,
+    "mousebite": 0.08080567419528961,
+    "spur": 0.683742880821228,
+    "copper": 0.184535950422287,
+    "pin-hole": 0.875301718711853
+  },
+  "findings": [
+    {
+      "class": "short",
+      "score": 0.6925966739654541,
+      "description": "Possible unintended conductive connection"
+    },
+    {
+      "class": "spur",
+      "score": 0.683742880821228,
+      "description": "Possible excess protruding conductor"
+    },
+    {
+      "class": "pin-hole",
+      "score": 0.875301718711853,
+      "description": "Possible small hole in conductor"
+    }
+  ],
+  "recommendation": "Qualified inspector must verify findings; do not use this output alone to release boards."
+}
