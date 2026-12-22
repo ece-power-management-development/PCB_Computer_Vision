@@ -4,7 +4,7 @@
 
 A runnable refactor of the original PCB defect detection project. The program classifies six defect categories using ResNet-18, segments approximate defect regions using a ResNet-18 encoder U-Net, and generates inspection reports. The original notebook and historical results are preserved separately.
 
-## Quick start (dataset and pilot checkpoints included)
+## Quick start (dataset downloaded separately)
 
 Use Python 3.10–3.13 with a compatible PyTorch/torchvision pair. Extract the ZIP and open a terminal in the `PCB_Defect_Detection` directory.
 
@@ -16,16 +16,16 @@ source .venv/bin/activate
 # .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python pcb.py check-data --data DeepPCB
-python pcb.py gallery --checkpoint runs/real/unet/best.pt --out runs/my_gallery
+python pcb.py check-data --data /path/to/DeepPCB
+python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ```
 
-The optional `python pcb.py demo` creates 16 artificial PCB images and matching DeepPCB-style annotations, trains the regularized classifier and U-Net for one epoch each, reloads the best checkpoints, evaluates four held-out synthetic images, and generates JSON/text reports and a segmentation overlay. It runs on CPU by default and does not download pretrained weights. Its low/variable scores are **not real PCB accuracy**. The outputs are written to `runs/demo/`. The included `verification/` directory contains outputs from the actual execution used to check this release; it does not contain model weights. The new `runs/real/` directory additionally contains fresh DeepPCB pilot checkpoints and real-data results.
+The optional `python pcb.py demo` creates 16 artificial PCB images and matching DeepPCB-style annotations, trains the regularized classifier and U-Net for one epoch each, reloads the best checkpoints, evaluates four held-out synthetic images, and generates JSON/text reports and a segmentation overlay. It runs on CPU by default and does not download pretrained weights. Its low/variable scores are **not real PCB accuracy**. The outputs are written to `runs/demo/`. Generated run outputs and model checkpoints are not tracked in this repository.
 
 ## Run on DeepPCB
 
-The uploaded DeepPCB archive is included as `DeepPCB/` with upstream README and LICENSE intact. No separate dataset download is needed. Its 1,500 matched 640 × 640 test/template pairs and 10,013 boxes were audited. The default seed-42 split contains 802 training, 198 validation and 500 official test images; the test contains 3,140 boxes and no annotation-empty images. DeepPCB includes artificially added defects as described by its authors, so it is a benchmark rather than a production-line validation set.
+The DeepPCB dataset is intentionally not stored in this repository because its image archive is too large for normal Git tracking. Obtain it from the original dataset developer's repository: [tangsanli5201/DeepPCB](https://github.com/tangsanli5201/DeepPCB), and extract it locally as `DeepPCB/` (or pass its path with `--data`). Keep the dataset out of Git; `.gitignore` excludes it. Its 1,500 matched 640 × 640 test/template pairs and 10,013 boxes were audited. The default seed-42 split contains 802 training, 198 validation and 500 official test images; the test contains 3,140 boxes and no annotation-empty images. DeepPCB includes artificially added defects as described by its authors, so it is a benchmark rather than a production-line validation set.
 
 Run the complete short real-data pipeline (three models, one epoch, 64 × 64 inputs by default):
 
@@ -90,7 +90,7 @@ All three models used random initialization, one epoch, 64 × 64 inputs, batch 1
 | Always-positive reference (sample) | 82.57% | 100.00% | 89.76% | — | — |
 | U-Net (macro pixel) | 0.73% | 43.75% | 1.39% | 0.70% | — |
 
-The classifier's F1 does not exceed the always-positive reference; U-Net is severely undertrained. Do not deploy these checkpoints for manufacturing inspection. All three `best.pt` files, split manifests, metrics, histories, and four examples per model are included. See `runs/real/dataset_audit.json` and `verification/real/` for provenance.
+The classifier's F1 does not exceed the always-positive reference; U-Net is severely undertrained. Do not deploy these checkpoints for manufacturing inspection. The pilot results described here are historical results from the uploaded working archive; generated checkpoints and run artifacts are not committed.
 
 ### View the output images (Windows PowerShell)
 
@@ -100,7 +100,7 @@ Get-ChildItem .\runs\real\unet\gallery -Recurse -Filter comparison.png
 Invoke-Item .\runs\real\unet\gallery\01_20085291_test\comparison.png
 ```
 
-Each gallery sample contains the input, template, ground-truth box image, comparison panel, and reports. U-Net additionally exports `overlay.png` and `probabilities.npz`. To create another gallery without training, use `python pcb.py gallery --checkpoint runs/real/unet/best.pt --out runs/my_gallery --count 8`. The `real-demo` command trains all three models, evaluates and creates galleries automatically. For a longer run, choose `--epochs 20 --size 224 --batch 8 --pretrained` (optional network access for ImageNet weights).
+Each gallery sample contains the input, template, ground-truth box image, comparison panel, and reports. U-Net additionally exports `overlay.png` and `probabilities.npz`. To create another gallery without training, use `python pcb.py gallery --checkpoint runs/real/unet/best.pt --out runs/my_gallery --count 8`. The `real-demo` command trains all three models, evaluates and creates galleries automatically after the dataset is downloaded. For a longer run, choose `--epochs 20 --size 224 --batch 8 --pretrained` (optional network access for ImageNet weights).
 
 ## File layout
 
@@ -114,12 +114,9 @@ PCB_Defect_Detection/
   tests/test_pipeline.py      Automated checks
   notebooks/quickstart.ipynb  Runnable demo from Jupyter
   notebooks/01_EDA_exploration_original.ipynb  Archived research notebook
-  DeepPCB/                    Uploaded dataset, upstream documentation and license
-  runs/real/                  Fresh one-epoch checkpoints, metrics and galleries
+  DeepPCB/                    Local dataset download (not tracked by Git)
   results/                    Original experiment artifacts
-  verification/               Actual synthetic execution logs/results
   EXPERIMENTS.md              Historical results audit
-  paper/                      Revised research paper and LaTeX source
   requirements.txt            Core dependencies
   requirements-notebook.txt   Optional research notebook dependencies
 ```
