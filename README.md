@@ -25,7 +25,7 @@ The optional `python pcb.py demo` creates 16 artificial PCB images and matching 
 
 ## Run on DeepPCB
 
-The DeepPCB dataset is intentionally not stored in this repository because its image archive is too large for normal Git tracking. Obtain it from the original dataset developer's repository: [tangsanli5201/DeepPCB](https://github.com/tangsanli5201/DeepPCB), and extract it locally as `DeepPCB/` (or pass its path with `--data`). Keep the dataset out of Git; `.gitignore` excludes it. Its 1,500 matched 640 × 640 test/template pairs and 10,013 boxes were audited. The default seed-42 split contains 802 training, 198 validation and 500 official test images; the test contains 3,140 boxes and no annotation-empty images. DeepPCB includes artificially added defects as described by its authors, so it is a benchmark rather than a production-line validation set.
+The DeepPCB dataset is intentionally not stored in this repository because its image archive is too large. Obtain it from the original dataset developer's repository: [tangsanli5201/DeepPCB](https://github.com/tangsanli5201/DeepPCB), and extract it locally as `DeepPCB/` (or pass its path with `--data`). The default seed-42 split contains 802 training, 198 validation and 500 official test images; the test contains 3,140 boxes and no annotation-empty images. DeepPCB includes artificially added defects as described by its authors, so it is a benchmark rather than a production-line validation set.
 
 Run the complete short real-data pipeline (three models, one epoch, 64 × 64 inputs by default):
 
@@ -67,59 +67,11 @@ Substitute any actual image path. Classifier reports six scores and detected cat
 
 Historical results from `results/model_comparison_final.csv` and the original notebook are retained, not reproduced by the refactor.
 
-| Historical experiment | Precision | Recall | F1 / Dice | IoU |
-|---|---:|---:|---:|---:|
-| Original classifier (CSV) | 85.05% | 98.46% | 90.62% | — |
-| Regularized classifier (CSV) | 83.42% | 99.81% | 90.22% | — |
-| U-Net (pooled macro pixel metrics, notebook) | 80.54% | 76.99% | 78.63% | 65.43% |
-
-The original evaluation split was also used for validation, so those numbers are not independent test estimates. See [EXPERIMENTS.md](EXPERIMENTS.md) for the original experiment audit, averaging methods, saved results and limitations. The new implementation changes the data split, loss numerics, augmentation and U-Net decoder; do not expect identical metrics. Its native PyTorch U-Net has 14,328,166 parameters versus the historical segmentation-models-pytorch implementation's 14,328,934. The old U-Net checkpoints are not compatible with the new decoder, and the new checkpoint loader expects this package's metadata. Retrain using the provided commands.
+See [EXPERIMENTS.md](EXPERIMENTS.md) for the original experiment audit, averaging methods, saved results and limitations. The new implementation changes the data split, loss numerics, augmentation and U-Net decoder; do not expect identical metrics. Its native PyTorch U-Net has 14,328,166 parameters versus the historical segmentation-models-pytorch implementation's 14,328,934. The old U-Net checkpoints are not compatible with the new decoder, and the new checkpoint loader expects this package's metadata. Retrain using the provided commands.
 
 ### Verified in this release
 
-Tested on Python 3.13.5, PyTorch 2.10.0+cpu, torchvision 0.25.0+cpu, NumPy 2.3.5, OpenCV 4.13.0, Pillow 12.3.0. Four automated unit tests passed, covering annotation/mask creation, disjoint splits and paired augmentation, known metric arithmetic, and forward/backward passes for all three model types. All three models completed one-epoch training, checkpoint restoration, held-out evaluation, and image inference on synthetic data. The data validation command passed. Logs and small example outputs are in `verification/`. The uploaded working archive also records one-epoch DeepPCB training and official test evaluation for all three models on CPU. Generated checkpoints are intentionally not stored in Git; reproduce them locally with `python pcb.py real-demo` after downloading the dataset. Pretrained downloads, fresh dependency installation, GPU execution and full 20-epoch convergence remain unverified.
-
-### Fresh DeepPCB pilot (actual execution)
-
-All three models used random initialization, one epoch, 64 × 64 inputs, batch 16, seed 42, CPU and threshold 0.5. This is a deliberately short real-data verification, not a reproduction of the historical 224 × 224 transfer-learning experiments.
-
-| Model / aggregation | Precision | Recall | F1 / Dice | IoU | Exact match |
-|---|---:|---:|---:|---:|---:|
-| Baseline (sample) | 84.39% | 91.88% | 87.16% | — | 22.40% |
-| Regularized (sample) | 83.11% | 98.66% | 89.48% | — | 27.40% |
-| Always-positive reference (sample) | 82.57% | 100.00% | 89.76% | — | — |
-| U-Net (macro pixel) | 0.73% | 43.75% | 1.39% | 0.70% | — |
-
-The classifier's F1 does not exceed the always-positive reference; U-Net is severely undertrained. Do not deploy these checkpoints for manufacturing inspection. The pilot results described here are historical results from the uploaded working archive; generated checkpoints and run artifacts are not committed.
-
-### View the output images (Windows PowerShell)
-
-```powershell
-explorer .\runs\real\unet\gallery
-Get-ChildItem .\runs\real\unet\gallery -Recurse -Filter comparison.png
-Invoke-Item .\runs\real\unet\gallery\01_20085291_test\comparison.png
-```
-
-Each gallery sample contains the input, template, ground-truth box image, comparison panel, and reports. U-Net additionally exports `overlay.png` and `probabilities.npz`. To create another gallery without training, use `python pcb.py gallery --checkpoint runs/real/unet/best.pt --out runs/my_gallery --count 8`. The `real-demo` command trains all three models, evaluates and creates galleries automatically after the dataset is downloaded. For a longer run, choose `--epochs 20 --size 224 --batch 8 --pretrained` (optional network access for ImageNet weights).
-
-## File layout
-
-```text
-PCB_Defect_Detection/
-  pcb.py                      Command-line interface
-  src/dataset_utils.py        Paths, annotations, masks and split handling
-  src/models.py               ResNet-18 and native U-Net, losses
-  src/pipeline.py             Train, evaluate, predict, report
-  src/demo.py                 Synthetic fixture generator and demo
-  tests/test_pipeline.py      Automated checks
-  notebooks/quickstart.ipynb  Runnable demo from Jupyter
-  notebooks/01_EDA_exploration_original.ipynb  Archived research notebook
-  DeepPCB/                    Local dataset download (not tracked by Git)
-  results/                    Original experiment artifacts
-  EXPERIMENTS.md              Historical results audit
-  requirements.txt            Core dependencies
-  requirements-notebook.txt   Optional research notebook dependencies
-```
+Tested on Python 3.13.5, PyTorch 2.10.0+cpu, torchvision 0.25.0+cpu, NumPy 2.3.5, OpenCV 4.13.0, Pillow 12.3.0. Four automated unit tests passed, covering annotation/mask creation, disjoint splits and paired augmentation, known metric arithmetic, and forward/backward passes for all three model types. All three models completed one-epoch training, checkpoint restoration, held-out evaluation, and image inference on synthetic data. Logs and small example outputs are in `verification/`.
 
 For the quickstart notebook, install Jupyter (`python -m pip install jupyter`) and open `notebooks/quickstart.ipynb` (real-data gallery and optional training). The original research notebook is preserved unchanged for provenance, including machine-specific paths, exploratory cells and historical outputs; it is **not** the supported executable entry point. Its optional dependencies are in `requirements-notebook.txt`. Prefer the CLI or quickstart notebook for new experiments.
 
